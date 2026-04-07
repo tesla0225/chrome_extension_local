@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="sidepanel.css">
+  <title>LM Browser Control</title>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1 class="title">LM Browser Control</h1>
+      <div id="connection-status" class="status-bar">
+        <span class="dot"></span>
+        <span id="connection-text">接続確認中...</span>
+      </div>
+    </header>
+
+    <!-- Tab Selector -->
+    <div class="tab-selector">
+      <div class="tab-selector-header">
+        <span class="tab-selector-label">操作対象タブ</span>
+        <button id="refresh-tabs-btn" class="tab-selector-refresh" title="タブ一覧を更新">&#8635;</button>
+      </div>
+      <div id="tab-list" class="tab-list"></div>
+    </div>
+
+    <nav class="tab-bar">
+      <button id="tab-current" class="tab active" data-tab="current">現在のタスク</button>
+      <button id="tab-history" class="tab" data-tab="history">履歴</button>
+    </nav>
+
+    <div id="panel-current" class="panel active-panel">
+      <div class="input-area">
+        <textarea
+          id="command-input"
+          placeholder="ブラウザ操作を入力&#10;例: Googleで「天気予報」を検索して"
+          rows="3"
+        ></textarea>
+        <div class="btn-row">
+          <button id="execute-btn" class="btn btn-primary" disabled>実行</button>
+          <button id="cancel-btn" class="btn btn-danger" style="display:none;">キャンセル</button>
+        </div>
+      </div>
+
+      <div id="status-area" class="status-area" style="display:none;">
+        <div class="agent-status">
+          <div id="spinner" class="spinner"></div>
+          <span id="status-text"></span>
+        </div>
+        <div id="step-count" class="step-count"></div>
+      </div>
+
+      <div id="error-area" class="error-area" style="display:none;">
+        <span id="error-text"></span>
+      </div>
+
+      <div id="history-area" class="history-area"></div>
+    </div>
+
+    <div id="panel-history" class="panel">
+      <div id="past-tasks" class="past-tasks-area"></div>
+    </div>
+  </div>
+
+  <script src="../shared/constants.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
